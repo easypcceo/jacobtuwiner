@@ -7,7 +7,7 @@ document.querySelectorAll('[data-join]').forEach(f => f.addEventListener('submit
     const r = await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(new FormData(f)) }), d = await r.json();
     if (d.status === 'quarantined' && d.url) { location.href = d.url; return; } // Kit wants to check this is a person
     if (!r.ok || d.status !== 'success') throw 0;
-    f.reset(); msg.textContent = 'Almost done. Click the link in the email I just sent you.';
+    f.reset(); msg.textContent = "One more step. Open the email I just sent you and click the button. You're not on the list until you do.";
   }
   catch { msg.textContent = "That didn't go through. Check your email address and try again."; }
 }));
