@@ -2,14 +2,15 @@
 document.querySelectorAll('[data-join]').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault(); const msg = f.querySelector('.join__msg'), url = f.getAttribute('action');
   if (!url) { msg.textContent = "This is a preview. Signup isn't connected yet."; return; }
-  msg.textContent = 'Adding you...';
+  msg.classList.remove('join__msg--next', 'join__msg--bad'); msg.textContent = 'Adding you...';
   try {
     const r = await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(new FormData(f)) }), d = await r.json();
     if (d.status === 'quarantined' && d.url) { location.href = d.url; return; } // Kit wants to check this is a person
     if (!r.ok || d.status !== 'success') throw 0;
-    f.reset(); msg.textContent = "One more step. Open the email I just sent you and click the button. You're not on the list until you do.";
+    f.reset(); msg.innerHTML = "<strong>One more step</strong> Open the email I just sent you and click the button. You're not on the list until you do.";
+    msg.classList.add('join__msg--next'); msg.scrollIntoView({ block: 'nearest' });
   }
-  catch { msg.textContent = "That didn't go through. Check your email address and try again."; }
+  catch { msg.classList.add('join__msg--bad'); msg.textContent = "That didn't go through. Check your email address and try again."; }
 }));
 
 // Funnel: point at a step, tab to it or tap it to open its panel. A phone shows the open panel under the funnel.

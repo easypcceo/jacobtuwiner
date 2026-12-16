@@ -328,3 +328,6 @@ li:nth-child(2)>.pop::before{left:37.5%}li:nth-child(3)>.pop::before{left:62.5%}
 @media(max-width:350px){.head__cta{padding-inline:8px!important;font-size:.9rem}.head__name{font-size:1.05rem}.head{gap:0 2px}}
 @media(min-width:601px) and (max-width:800px){.hello{grid-template-columns:minmax(0,1fr) 200px;gap:32px}.hello>img{order:0;width:100%}}
 .life__tap{display:none}@media(max-width:800px){.life>.life__tap{display:block;margin-top:10px;color:var(--soft);font-size:1rem}}
+.join .join__msg--next{margin-top:16px;padding:16px 18px;border-radius:4px;background:#ffd84d;color:var(--ink);font-size:1.0625rem;line-height:1.45;scroll-margin:20px}
+.join__msg--next strong{display:block;margin-bottom:4px;font-size:1.4rem;line-height:1.2;letter-spacing:-.015em}
+.join .join__msg--bad{color:#b3261e;font-weight:600}
